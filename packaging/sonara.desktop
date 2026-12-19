@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Sonara
+GenericName=Headset Control
+Comment=Control panel for final ZE3000 SV headphones
+Exec=sonara
+Icon=audio-headphones
+Categories=AudioVideo;Audio;Settings;
