@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.16)
+project(sonara VERSION 1.0 LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Bluetooth)
+
+add_library(wqproto STATIC src/protocol.cpp)
+add_executable(sonara src/main.cpp src/headsetclient.cpp src/mainwindow.cpp)
+target_link_libraries(sonara PRIVATE wqproto Qt6::Widgets Qt6::Bluetooth)
+
+add_executable(protocol_test tests/protocol_test.cpp)
+target_link_libraries(protocol_test PRIVATE wqproto)
+enable_testing()
+add_test(NAME protocol COMMAND protocol_test)
+install(TARGETS sonara RUNTIME DESTINATION bin)
+install(FILES packaging/sonara.desktop DESTINATION share/applications)
